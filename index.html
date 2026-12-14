@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>DAA & ML Practicals | Vijay Dange</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--panel2:#172239;--text:#e8eefc;--muted:#9aa9c2;--accent:#7c9cff;--border:#26344f;--green:#63d6a3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#17274b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:42px max(22px,calc((100% - 1180px)/2)) 30px;border-bottom:1px solid var(--border)}
+.eyebrow{color:var(--green);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:10px 0}
+header p{color:var(--muted);max-width:700px;margin:12px 0 20px}
+a{color:#a9bcff}.links{display:flex;gap:12px;flex-wrap:wrap}.links a,.copy{border:1px solid var(--border);border-radius:9px;padding:8px 12px;text-decoration:none;background:#141f35;color:var(--text)}
+main{max-width:1180px;margin:28px auto;padding:0 20px 60px;display:grid;grid-template-columns:270px 1fr;gap:22px}
+aside,.viewer{background:rgba(18,26,45,.92);border:1px solid var(--border);border-radius:14px}
+aside{padding:16px;height:max-content;position:sticky;top:16px}
+aside h2{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:4px 8px 12px}
+.navgroup{margin-bottom:18px}.navitem{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-radius:8px;padding:10px 11px;cursor:pointer;font:inherit;font-size:13px}
+.navitem:hover,.navitem.active{background:#233354}.navitem.active{color:#c5d2ff;box-shadow:inset 3px 0 var(--accent)}
+.viewer{min-width:0;overflow:hidden}.toolbar{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h2{margin:0;font-size:21px}.meta{color:var(--muted);font-size:13px}.copy{cursor:pointer}.copy:hover{border-color:var(--accent)}
+pre{margin:0;padding:22px;overflow:auto;max-height:72vh;background:#0a0f1c;color:#dbe6ff;font:13px/1.65 Consolas,Monaco,monospace;tab-size:4;white-space:pre}
+.status{padding:14px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
+footer{text-align:center;color:var(--muted);padding:0 20px 30px;font-size:13px}
+@media(max-width:800px){main{grid-template-columns:1fr}aside{position:static}.navgroup{margin-bottom:10px}.navitem{display:inline-block;width:auto;margin:2px}pre{max-height:65vh}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">Practical Code Library</div>
+<h1>DAA & Machine Learning Practicals</h1>
+<p>Eight practical programs in Java and Python, organized by subject. Select a program to view its complete source code, then copy it for study or execution.</p>
+<div class="links">
+<a href="https://github.com/Vijay-ctrl/DAA-ML-Practicals" target="_blank" rel="noopener">View GitHub Repository ↗</a>
+<a href="https://github.com/Vijay-ctrl" target="_blank" rel="noopener">GitHub Profile ↗</a>
+</div>
+</header>
+<main>
+<aside>
+<div class="navgroup"><h2>DAA · Java</h2>
+<button class="navitem active" data-index="0">01 · Fibonacci Series</button>
+<button class="navitem" data-index="1">02 · Huffman Coding</button>
+<button class="navitem" data-index="2">03 · Huffman Encode / Decode</button>
+<button class="navitem" data-index="3">04 · N-Queens</button>
+</div>
+<div class="navgroup"><h2>Machine Learning · Python</h2>
+<button class="navitem" data-index="4">01 · Uber Fare Prediction</button>
+<button class="navitem" data-index="5">02 · Gradient Descent</button>
+<button class="navitem" data-index="6">03 · K-Means Clustering</button>
+<button class="navitem" data-index="7">04 · KNN Diabetes</button>
+</div>
+</aside>
+<section class="viewer">
+<div class="toolbar"><div><h2 id="program-title">Fibonacci Series</h2><div class="meta" id="program-meta">DAA · Java · Main.java</div></div><button class="copy" id="copy-btn">Copy code</button></div>
+<pre><code id="code">Loading source code…</code></pre>
+<div class="status" id="status">Loading program from the public GitHub repository.</div>
+</section>
+</main>
+<footer>© 2026 Vijay Dange · Source files are maintained in the linked GitHub repository.</footer>
+<script>
+const owner="Vijay-ctrl", repo="DAA-ML-Practicals", branch="main";
+const programs=[
+{title:"Fibonacci Series",group:"DAA",lang:"Java",file:"Main.java",path:"DAA/01-Fibonacci-Series/Main.java"},
+{title:"Huffman Coding",group:"DAA",lang:"Java",file:"Main.java",path:"DAA/02-Huffman-Coding/Main.java"},
+{title:"Huffman Encoding and Decoding",group:"DAA",lang:"Java",file:"Main.java",path:"DAA/03-Huffman-Encoding-Decoding/Main.java"},
+{title:"N-Queens",group:"DAA",lang:"Java",file:"Main.java",path:"DAA/04-N-Queens/Main.java"},
+{title:"Uber Fare Prediction",group:"Machine Learning",lang:"Python",file:"uber_fare_prediction.py",path:"ML/01-Uber-Fare-Prediction/uber_fare_prediction.py"},
+{title:"Gradient Descent",group:"Machine Learning",lang:"Python",file:"gradient_descent.py",path:"ML/02-Gradient-Descent/gradient_descent.py"},
+{title:"K-Means Clustering",group:"Machine Learning",lang:"Python",file:"kmeans_clustering.py",path:"ML/03-KMeans-Clustering/kmeans_clustering.py"},
+{title:"KNN Diabetes Classification",group:"Machine Learning",lang:"Python",file:"knn_diabetes.py",path:"ML/04-KNN-Diabetes/knn_diabetes.py"}
+];
+const codeEl=document.getElementById("code"),titleEl=document.getElementById("program-title"),metaEl=document.getElementById("program-meta"),statusEl=document.getElementById("status");
+let currentCode="";
+async function showProgram(index){
+ const p=programs[index];
+ document.querySelectorAll(".navitem").forEach(b=>b.classList.toggle("active",Number(b.dataset.index)===index));
+ titleEl.textContent=p.title;metaEl.textContent=p.group+" · "+p.lang+" · "+p.file;
+ codeEl.textContent="Loading source code…";statusEl.textContent="Fetching "+p.path;
+ try{
+  const url="https://raw.githubusercontent.com/"+owner+"/"+repo+"/"+branch+"/"+p.path;
+  const response=await fetch(url,{cache:"no-store"});
+  if(!response.ok)throw new Error("GitHub returned HTTP "+response.status);
+  currentCode=await response.text();codeEl.textContent=currentCode;
+  statusEl.textContent="Source loaded from GitHub · "+currentCode.split("\n").length+" lines";
+ }catch(err){currentCode="";codeEl.textContent="Unable to load this source file. Please open it directly in the repository.";statusEl.textContent=err.message+" · Check that the repository and file are public."}
+}
+document.querySelectorAll(".navitem").forEach(b=>b.addEventListener("click",()=>showProgram(Number(b.dataset.index))));
+document.getElementById("copy-btn").addEventListener("click",async()=>{
+ if(!currentCode)return;
+ try{await navigator.clipboard.writeText(currentCode);document.getElementById("copy-btn").textContent="Copied!";setTimeout(()=>document.getElementById("copy-btn").textContent="Copy code",1500)}
+ catch(e){statusEl.textContent="Clipboard access was blocked by the browser. Select and copy the code manually."}
+});
+showProgram(0);
+</script>
+</body>
+</html>
