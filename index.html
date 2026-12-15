@@ -1,98 +1,721 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1020">
-<title>DAA & ML Practicals | Vijay Dange</title>
+<title>LP3 | DAA & Machine Learning Practicals</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--panel2:#172239;--text:#e8eefc;--muted:#9aa9c2;--accent:#7c9cff;--border:#26344f;--green:#63d6a3}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#17274b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:42px max(22px,calc((100% - 1180px)/2)) 30px;border-bottom:1px solid var(--border)}
-.eyebrow{color:var(--green);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
-h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:10px 0}
-header p{color:var(--muted);max-width:700px;margin:12px 0 20px}
-a{color:#a9bcff}.links{display:flex;gap:12px;flex-wrap:wrap}.links a,.copy{border:1px solid var(--border);border-radius:9px;padding:8px 12px;text-decoration:none;background:#141f35;color:var(--text)}
-main{max-width:1180px;margin:28px auto;padding:0 20px 60px;display:grid;grid-template-columns:270px 1fr;gap:22px}
-aside,.viewer{background:rgba(18,26,45,.92);border:1px solid var(--border);border-radius:14px}
-aside{padding:16px;height:max-content;position:sticky;top:16px}
-aside h2{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:4px 8px 12px}
-.navgroup{margin-bottom:18px}.navitem{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-radius:8px;padding:10px 11px;cursor:pointer;font:inherit;font-size:13px}
-.navitem:hover,.navitem.active{background:#233354}.navitem.active{color:#c5d2ff;box-shadow:inset 3px 0 var(--accent)}
-.viewer{min-width:0;overflow:hidden}.toolbar{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h2{margin:0;font-size:21px}.meta{color:var(--muted);font-size:13px}.copy{cursor:pointer}.copy:hover{border-color:var(--accent)}
-pre{margin:0;padding:22px;overflow:auto;max-height:72vh;background:#0a0f1c;color:#dbe6ff;font:13px/1.65 Consolas,Monaco,monospace;tab-size:4;white-space:pre}
-.status{padding:14px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
-footer{text-align:center;color:var(--muted);padding:0 20px 30px;font-size:13px}
-@media(max-width:800px){main{grid-template-columns:1fr}aside{position:static}.navgroup{margin-bottom:10px}.navitem{display:inline-block;width:auto;margin:2px}pre{max-height:65vh}}
+:root {
+    --bg: #0b1120;
+    --panel: #111b2e;
+    --card: #152238;
+    --border: #263750;
+    --text: #e8eef8;
+    --muted: #9aabc2;
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --green: #34d399;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: #0d1627;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--blue);
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.hero {
+    padding: 85px 20px 65px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, #1c3153, transparent 70%);
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 15px;
+    border: 1px solid #31517b;
+    border-radius: 30px;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+    font-size: 15px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 28px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: var(--blue);
+}
+
+.stat small {
+    color: var(--muted);
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 22px;
+}
+
+.section-title {
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 15px 18px;
+    background: var(--panel);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.search-box:focus {
+    border-color: var(--blue);
+}
+
+.practical {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.practical-header {
+    padding: 20px 23px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.practical-header h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.practical-header p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.number {
+    color: var(--blue);
+    font-weight: 800;
+    margin-right: 9px;
+}
+
+.language {
+    padding: 5px 11px;
+    background: #203652;
+    color: var(--blue);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.code-area {
+    border-top: 1px solid var(--border);
+}
+
+.code-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: #101a2c;
+}
+
+.filename {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.copy-btn {
+    background: #243d60;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.copy-btn:hover {
+    background: #35629a;
+}
+
+pre {
+    margin: 0 !important;
+    padding: 22px !important;
+    max-height: 550px;
+    overflow: auto;
+    background: #0d1524 !important;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+.status {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 10px 18px;
+    border-top: 1px solid var(--border);
+}
+
+.status.error {
+    color: #fb7185;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+    display: none;
+}
+
+footer {
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding: 30px 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 17px 5%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding-top: 60px;
+    }
+
+    .practical-header {
+        padding: 17px;
+    }
+
+    pre {
+        font-size: 12px;
+    }
+}
+
+/* Compact layout overrides */
+header { padding: 12px 6%; }
+.logo { font-size: 19px; }
+nav { gap: 16px; }
+nav a { font-size: 12px; }
+
+.hero { padding: 48px 16px 38px; }
+.tag { padding: 5px 11px; font-size: 10px; margin-bottom: 14px; }
+.hero h1 { font-size: clamp(27px, 4.5vw, 42px); margin-bottom: 10px; }
+.hero p { font-size: 13px; max-width: 560px; }
+.stats { gap: 10px; margin-top: 22px; }
+.stat { padding: 9px 19px; border-radius: 9px; }
+.stat strong { font-size: 20px; }
+.stat small { font-size: 11px; }
+
+.container { max-width: 1050px; padding: 28px 18px; }
+.section-title { margin-bottom: 16px; }
+.section-title h2 { font-size: 22px; margin-bottom: 2px; }
+.section-title p { font-size: 12px; }
+.search-box { padding: 11px 14px; font-size: 12px; margin-bottom: 22px; }
+
+.practical { border-radius: 10px; margin-bottom: 14px; }
+.practical-header { padding: 13px 16px; gap: 10px; }
+.practical-header h3 { font-size: 14px; margin-bottom: 2px; }
+.practical-header p { font-size: 11px; }
+.number { margin-right: 6px; }
+.language { padding: 4px 8px; font-size: 10px; }
+
+.code-toolbar { padding: 8px 12px; }
+.filename { font-size: 10px; overflow-wrap: anywhere; }
+.copy-btn { padding: 6px 10px; font-size: 10px; }
+pre { padding: 14px !important; max-height: 380px; font-size: 11px; line-height: 1.55; }
+.status { padding: 7px 12px; font-size: 10px; }
+
+footer { padding: 20px 12px; font-size: 11px; }
+#ml { margin-top: 35px !important; }
+
+@media(max-width: 600px) {
+    header { padding: 11px 4%; }
+    nav { gap: 10px; }
+    nav a { font-size: 10px; }
+    .hero { padding: 38px 14px 30px; }
+    .container { padding: 22px 12px; }
+    .practical-header { padding: 12px; }
+    pre { padding: 11px !important; font-size: 10px; }
+}
+
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="eyebrow">Practical Code Library</div>
-<h1>DAA & Machine Learning Practicals</h1>
-<p>Eight practical programs in Java and Python, organized by subject. Select a program to view its complete source code, then copy it for study or execution.</p>
-<div class="links">
-<a href="https://github.com/Vijay-ctrl/DAA-ML-Practicals" target="_blank" rel="noopener">View GitHub Repository ↗</a>
-<a href="https://github.com/Vijay-ctrl" target="_blank" rel="noopener">GitHub Profile ↗</a>
-</div>
+    <div class="logo">LP3<span>.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#daa">DAA</a>
+        <a href="#ml">Machine Learning</a>
+    </nav>
 </header>
-<main>
-<aside>
-<div class="navgroup"><h2>DAA · Java</h2>
-<button class="navitem active" data-index="0">01 · Fibonacci Series</button>
-<button class="navitem" data-index="1">02 · Huffman Coding</button>
-<button class="navitem" data-index="2">03 · Huffman Encode / Decode</button>
-<button class="navitem" data-index="3">04 · N-Queens</button>
-</div>
-<div class="navgroup"><h2>Machine Learning · Python</h2>
-<button class="navitem" data-index="4">01 · Uber Fare Prediction</button>
-<button class="navitem" data-index="5">02 · Gradient Descent</button>
-<button class="navitem" data-index="6">03 · K-Means Clustering</button>
-<button class="navitem" data-index="7">04 · KNN Diabetes</button>
-</div>
-</aside>
-<section class="viewer">
-<div class="toolbar"><div><h2 id="program-title">Fibonacci Series</h2><div class="meta" id="program-meta">DAA · Java · Main.java</div></div><button class="copy" id="copy-btn">Copy code</button></div>
-<pre><code id="code">Loading source code…</code></pre>
-<div class="status" id="status">Loading program from the public GitHub repository.</div>
+
+<section class="hero" id="home">
+    <div class="tag">COMPUTER ENGINEERING • PRACTICALS</div>
+
+    <h1>DAA & <span>Machine Learning</span></h1>
+
+    <p>
+        Complete collection of laboratory practicals with
+        source code, organized into two sections.
+        Explore, read and copy your programs easily.
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <strong>08</strong>
+            <small>Total Practicals</small>
+        </div>
+
+        <div class="stat">
+            <strong>04</strong>
+            <small>DAA Programs</small>
+        </div>
+
+        <div class="stat">
+            <strong>04</strong>
+            <small>ML Programs</small>
+        </div>
+    </div>
 </section>
+
+<main class="container">
+
+    <input
+        type="text"
+        class="search-box"
+        id="search"
+        placeholder="Search practicals... (e.g. Fibonacci, KNN, Uber)"
+        oninput="filterPracticals()"
+    >
+
+    <section id="daa">
+        <div class="section-title">
+            <h2>01. Design and Analysis of Algorithms</h2>
+            <p>Java programming practicals</p>
+        </div>
+
+        <div id="daa-list"></div>
+    </section>
+
+    <section id="ml" style="margin-top:55px">
+        <div class="section-title">
+            <h2>02. Machine Learning</h2>
+            <p>Python programming practicals</p>
+        </div>
+
+        <div id="ml-list"></div>
+    </section>
+
+    <div class="empty" id="empty">
+        No matching practicals found.
+    </div>
+
 </main>
-<footer>© 2026 Vijay Dange · Source files are maintained in the linked GitHub repository.</footer>
+
+<footer>
+    <p>LP3 Practical Repository</p>
+    <p>Design and Analysis of Algorithms | Machine Learning</p>
+</footer>
+
 <script>
-const owner="Vijay-ctrl", repo="DAA-ML-Practicals", branch="main";
-const programs=[
-{title:"Fibonacci Series",group:"DAA",lang:"Java",file:"Main.java",path:"DAA/01-Fibonacci-Series/Main.java"},
-{title:"Huffman Coding",group:"DAA",lang:"Java",file:"Main.java",path:"DAA/02-Huffman-Coding/Main.java"},
-{title:"Huffman Encoding and Decoding",group:"DAA",lang:"Java",file:"Main.java",path:"DAA/03-Huffman-Encoding-Decoding/Main.java"},
-{title:"N-Queens",group:"DAA",lang:"Java",file:"Main.java",path:"DAA/04-N-Queens/Main.java"},
-{title:"Uber Fare Prediction",group:"Machine Learning",lang:"Python",file:"uber_fare_prediction.py",path:"ML/01-Uber-Fare-Prediction/uber_fare_prediction.py"},
-{title:"Gradient Descent",group:"Machine Learning",lang:"Python",file:"gradient_descent.py",path:"ML/02-Gradient-Descent/gradient_descent.py"},
-{title:"K-Means Clustering",group:"Machine Learning",lang:"Python",file:"kmeans_clustering.py",path:"ML/03-KMeans-Clustering/kmeans_clustering.py"},
-{title:"KNN Diabetes Classification",group:"Machine Learning",lang:"Python",file:"knn_diabetes.py",path:"ML/04-KNN-Diabetes/knn_diabetes.py"}
+
+// All 8 practical source files
+
+const practicals = [
+
+    {
+        id: "daa1",
+        section: "daa",
+        number: "01",
+        title: "Fibonacci Series",
+        description: "Implementation of Fibonacci Series",
+        language: "java",
+        file: "DAA/01-Fibonacci-Series/Main.java"
+    },
+
+    {
+        id: "daa2",
+        section: "daa",
+        number: "02",
+        title: "Huffman Coding",
+        description: "Huffman Coding Algorithm",
+        language: "java",
+        file: "DAA/02-Huffman-Coding/Main.java"
+    },
+
+    {
+        id: "daa3",
+        section: "daa",
+        number: "03",
+        title: "N-Queens Problem",
+        description: "Backtracking algorithm for N-Queens",
+        language: "java",
+        file: "DAA/04-N-Queens/Main.java"
+    },
+
+    {
+        id: "daa4",
+        section: "daa",
+        number: "04",
+        title: "Fractional Knapsack",
+        description: "Greedy approach to Fractional Knapsack",
+        language: "java",
+        file: "DAA/fractional knapsack/Main.java"
+    },
+
+    {
+        id: "ml1",
+        section: "ml",
+        number: "01",
+        title: "Uber Fare Prediction",
+        description: "Predicting Uber fares using regression",
+        language: "python",
+        file: "ML/01-Uber-Fare-Prediction/uber_fare_prediction.py"
+    },
+
+    {
+        id: "ml2",
+        section: "ml",
+        number: "02",
+        title: "Gradient Descent",
+        description: "Implementation of Gradient Descent",
+        language: "python",
+        file: "ML/02-Gradient-Descent/gradient_descent.py"
+    },
+
+    {
+        id: "ml3",
+        section: "ml",
+        number: "03",
+        title: "K-Means Clustering",
+        description: "Unsupervised K-Means Clustering",
+        language: "python",
+        file: "ML/03-KMeans-Clustering/kmeans_clustering.py"
+    },
+
+    {
+        id: "ml4",
+        section: "ml",
+        number: "04",
+        title: "KNN Diabetes Classification",
+        description: "Diabetes prediction using K-Nearest Neighbors",
+        language: "python",
+        file: "ML/04-KNN-Diabetes/knn_diabetes.py"
+    }
+
 ];
-const codeEl=document.getElementById("code"),titleEl=document.getElementById("program-title"),metaEl=document.getElementById("program-meta"),statusEl=document.getElementById("status");
-let currentCode="";
-async function showProgram(index){
- const p=programs[index];
- document.querySelectorAll(".navitem").forEach(b=>b.classList.toggle("active",Number(b.dataset.index)===index));
- titleEl.textContent=p.title;metaEl.textContent=p.group+" · "+p.lang+" · "+p.file;
- codeEl.textContent="Loading source code…";statusEl.textContent="Fetching "+p.path;
- try{
-  const url="https://raw.githubusercontent.com/"+owner+"/"+repo+"/"+branch+"/"+p.path;
-  const response=await fetch(url,{cache:"no-store"});
-  if(!response.ok)throw new Error("GitHub returned HTTP "+response.status);
-  currentCode=await response.text();codeEl.textContent=currentCode;
-  statusEl.textContent="Source loaded from GitHub · "+currentCode.split("\n").length+" lines";
- }catch(err){currentCode="";codeEl.textContent="Unable to load this source file. Please open it directly in the repository.";statusEl.textContent=err.message+" · Check that the repository and file are public."}
+
+// Create practical cards
+
+function createCard(item) {
+
+    const card = document.createElement("article");
+    card.className = "practical";
+    card.id = "card-" + item.id;
+    card.dataset.search =
+        (item.title + " " + item.description + " " +
+         item.file).toLowerCase();
+
+    card.innerHTML = `
+        <div class="practical-header">
+            <div>
+                <h3>
+                    <span class="number">${item.number}.</span>
+                    ${item.title}
+                </h3>
+                <p>${item.description}</p>
+            </div>
+
+            <span class="language">
+                ${item.language.toUpperCase()}
+            </span>
+        </div>
+
+        <div class="code-area">
+            <div class="code-toolbar">
+                <span class="filename">${item.file}</span>
+
+                <button class="copy-btn"
+                    onclick="copyCode('${item.id}', this)">
+                    Copy Code
+                </button>
+            </div>
+
+            <pre><code id="${item.id}"
+                class="language-${item.language}">Loading source code...</code></pre>
+
+            <div class="status" id="status-${item.id}">
+                Loading...
+            </div>
+        </div>
+    `;
+
+    return card;
 }
-document.querySelectorAll(".navitem").forEach(b=>b.addEventListener("click",()=>showProgram(Number(b.dataset.index))));
-document.getElementById("copy-btn").addEventListener("click",async()=>{
- if(!currentCode)return;
- try{await navigator.clipboard.writeText(currentCode);document.getElementById("copy-btn").textContent="Copied!";setTimeout(()=>document.getElementById("copy-btn").textContent="Copy code",1500)}
- catch(e){statusEl.textContent="Clipboard access was blocked by the browser. Select and copy the code manually."}
-});
-showProgram(0);
+
+// Load all practicals
+
+async function loadPracticals() {
+
+    for (const item of practicals) {
+
+        const list = document.getElementById(
+            item.section + "-list"
+        );
+
+        list.appendChild(createCard(item));
+
+    }
+
+    await Promise.all(
+        practicals.map(loadCode)
+    );
+
+    filterPracticals();
+}
+
+// Fetch source code from existing files
+
+async function loadCode(item) {
+
+    const codeElement = document.getElementById(item.id);
+    const status = document.getElementById("status-" + item.id);
+
+    try {
+
+        const response = await fetch(encodeURI(item.file));
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const source = await response.text();
+
+        codeElement.textContent = source;
+
+        if (window.hljs) {
+            hljs.highlightElement(codeElement);
+        }
+
+        status.textContent = "Source code loaded successfully.";
+        status.classList.remove("error");
+
+    } catch (error) {
+
+        codeElement.textContent =
+            "Unable to load source code.\n\n" +
+            "File: " + item.file + "\n" +
+            "Error: " + error.message + "\n\n" +
+            "Please check the file path and run the page using a local web server.";
+
+        status.textContent = "Source code could not be loaded.";
+        status.classList.add("error");
+
+    }
+
+}
+
+// Copy source code
+
+async function copyCode(id, button) {
+
+    const code = document.getElementById(id).textContent;
+
+    try {
+
+        await navigator.clipboard.writeText(code);
+
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+            button.textContent = "Copy Code";
+        }, 1500);
+
+    } catch (error) {
+
+        button.textContent = "Copy failed";
+
+        setTimeout(() => {
+            button.textContent = "Copy Code";
+        }, 1500);
+
+    }
+
+}
+
+// Search practicals
+
+function filterPracticals() {
+
+    const query = document.getElementById("search")
+        .value.toLowerCase().trim();
+
+    let visible = 0;
+
+    practicals.forEach(item => {
+
+        const card = document.getElementById("card-" + item.id);
+
+        const match = card.dataset.search.includes(query);
+
+        card.style.display = match ? "block" : "none";
+
+        if (match) visible++;
+
+    });
+
+    document.getElementById("daa").style.display =
+        practicals.some(item =>
+            item.section === "daa" &&
+            document.getElementById("card-" + item.id).style.display !== "none"
+        ) ? "block" : "none";
+
+    document.getElementById("ml").style.display =
+        practicals.some(item =>
+            item.section === "ml" &&
+            document.getElementById("card-" + item.id).style.display !== "none"
+        ) ? "block" : "none";
+
+    document.getElementById("empty").style.display =
+        visible === 0 ? "block" : "none";
+
+}
+
+// Start
+
+loadPracticals();
+
 </script>
+
 </body>
 </html>
